@@ -1,0 +1,21 @@
+# --------------------------------------------------------------------------
+# MCP2515 SPI CAN controller overlay for Raspberry Pi
+#
+# Append these lines to /boot/firmware/config.txt (Raspberry Pi OS Bookworm+)
+# or /boot/config.txt (older releases), then reboot.
+#
+# This enables the SPI bus and loads the mainline `mcp251x` kernel driver,
+# which exposes the MCP2515 as a SocketCAN network interface named `can0`.
+#
+# ADJUST THESE TO MATCH YOUR HAT:
+#   oscillator = the crystal fitted on the board (commonly 8000000 or 16000000).
+#                Using the wrong value makes every bitrate off and the bus dead.
+#   interrupt  = the GPIO (BCM numbering) the HAT's INT pin is wired to.
+#                25 is typical for Waveshare/"RS485 CAN HAT" style boards.
+# --------------------------------------------------------------------------
+
+dtparam=spi=on
+dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=25
+
+# Optional: a second controller on the same SPI bus (MCP2515 #2 -> can1)
+# dtoverlay=mcp2515-can1,oscillator=16000000,interrupt=24
